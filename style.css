@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#08090b;--panel:#101216;--line:#292b2e;--gold:#d8b56a;--text:#f4f1e9;--muted:#85878c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+button{font:inherit}
+.site-shell{max-width:1120px;margin:0 auto;padding:0 30px}
+.topbar{height:76px;border-bottom:1px solid #ffffff13;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-size:13px;letter-spacing:3px;font-weight:800}
+.brandmark{width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:15px}
+.navright{display:flex;align-items:center;gap:22px}
+.free-label{font:10px 'DM Mono',monospace;letter-spacing:2px;color:var(--gold)}
+.lang-btn{background:transparent;border:1px solid var(--line);border-radius:3px;color:var(--text);padding:8px 12px;font-size:10px;letter-spacing:1px;cursor:pointer}
+.hero{text-align:center;padding:65px 10px 35px}
+.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:4px;color:var(--gold)}
+h1{font-size:clamp(50px,9vw,94px);line-height:.94;letter-spacing:-5px;margin:22px 0 18px;font-weight:800}
+h1 span{color:var(--gold)}
+.subtitle{font-size:14px;color:#a7a7a5;line-height:1.9;max-width:500px;margin:0 auto}
+.gold-rule{width:50px;height:1px;background:var(--gold);margin:30px auto 0}
+.game-wrap{max-width:740px;margin:10px auto 0}
+.game-panel{position:relative;border:1px solid #38342b;background:linear-gradient(145deg,#121315,#0c0d0f);padding:25px 28px 24px;box-shadow:0 25px 80px #0008}
+.game-panel:before,.game-panel:after{content:"";position:absolute;width:9px;height:9px;border-color:var(--gold);border-style:solid;opacity:.8}
+.game-panel:before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.game-panel:after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.game-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px}
+.level-label,.tiles-heading,.panel-footer{font:10px 'DM Mono',monospace;letter-spacing:1.5px}
+.level-label{color:var(--gold)}
+.stats{display:flex;gap:22px}
+.stat{text-align:right}
+.stat small{display:block;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:1.4px;margin-bottom:4px}
+.stat strong{font:500 18px 'DM Mono',monospace}
+.timer{color:var(--gold)}
+.timer.danger{color:#e17b6c}
+.progress-track{height:2px;background:#292a2c;margin-top:16px}
+.progress-track span{height:100%;width:0;display:block;background:var(--gold);transition:width .25s}
+.puzzle{text-align:center;padding:30px 0 24px}
+.instruction{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:1px;margin:0 0 18px}
+.equation{display:flex;align-items:center;justify-content:center;gap:25px}
+.number-block{display:flex;flex-direction:column;gap:7px}
+.number-block strong{font-size:clamp(39px,7vw,58px);letter-spacing:-2px;font-weight:800;font-variant-numeric:tabular-nums}
+.number-block small{font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:2px}
+.target-block strong,.target-block small{color:var(--gold)}
+.arrow{color:#555;font-size:22px}
+.current-line{min-height:20px;margin:20px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;color:#929398;font:10px 'DM Mono',monospace;letter-spacing:1px}
+.current-line b{font:600 15px 'DM Mono',monospace;color:var(--text)}
+.tiles-heading{display:flex;justify-content:space-between;color:var(--muted);margin:6px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.tile{position:relative;min-height:66px;background:#17191c;border:1px solid #34363a;color:var(--text);border-radius:3px;font:600 21px 'DM Mono',monospace;transition:.16s}
+.tile:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px);color:var(--gold)}
+.tile:disabled{opacity:.24;cursor:default}
+.tile .used{position:absolute;right:6px;top:5px;font:8px 'DM Mono',monospace;color:var(--gold);letter-spacing:1px}
+.message{min-height:28px;text-align:center;font-size:11px;color:var(--gold);padding-top:13px;margin:0}
+.actions{display:flex;gap:9px;margin-top:13px}
+.action{flex:1;background:transparent;border:1px solid #383a3d;color:#c5c4c0;padding:12px 8px;font:10px 'DM Mono',monospace;letter-spacing:1px;border-radius:3px;cursor:pointer;transition:.15s}
+.action:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.action:disabled{opacity:.3;cursor:default}
+.action.primary{background:var(--gold);color:#17130c;border-color:var(--gold);font-weight:800}
+.action.primary:hover{background:#ebca83;color:#17130c}
+.panel-footer{display:flex;justify-content:space-between;gap:10px;color:#66686c;font-size:9px;margin-top:17px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:55px 0 57px}
+.features article{border-top:1px solid #34312a;padding-top:16px}
+.features article>span{font:10px 'DM Mono',monospace;color:var(--gold);letter-spacing:2px}
+.features h2{font-size:13px;letter-spacing:1px;margin:11px 0 7px}
+.features p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+footer{border-top:1px solid #ffffff13;padding:22px 0 27px;display:flex;justify-content:space-between;color:#626469;font:9px 'DM Mono',monospace;letter-spacing:1.5px}
+.modal{position:fixed;inset:0;z-index:10;background:#050607ed;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.result-card{max-width:390px;width:100%;text-align:center;border:1px solid #55472e;background:#101114;padding:35px 25px}
+.result-symbol{font-size:35px;color:var(--gold)}
+.result-card h2{font-size:25px;letter-spacing:2px;margin:14px 0 9px}
+.result-card p{color:#999;font-size:12px;line-height:1.7}
+.result-points{font:800 42px 'DM Mono',monospace;color:var(--gold);margin:18px 0}
+.full{width:100%;margin-top:8px}
+@media(max-width:620px){.site-shell{padding:0 17px}.hero{padding:52px 3px 28px}h1{letter-spacing:-3px}.game-panel{padding:20px 15px}.game-head{gap:10px}.stats{gap:13px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tile{min-height:58px}.features{grid-template-columns:1fr;gap:24px;padding:42px 0}.free-label{display:none}.equation{gap:18px}footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Zaman Hırsızı — Zaman senin değil. Ama onu çalabilirsin. Ücretsiz matematik ve mantık oyunu.">
+  <title>Zaman Hırsızı — The Time Thief</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Zaman Hırsızı ana sayfa">
+        <span class="brandmark">⌛</span><span>ZAMAN HIRSIZI</span>
+      </a>
+      <div class="navright">
+        <span class="free-label" data-i18n="free">SONSUZA DEK ÜCRETSİZ</span>
+        <button class="lang-btn" id="langToggle" type="button">EN / TR</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow" data-i18n="eyebrow">ZAMANIN SINIRINDA BİR ZİHİN OYUNU</p>
+        <h1>ZAMAN<br><span>HIRSIZI</span></h1>
+        <p class="subtitle" data-i18n-html="subtitle">Zaman senin değil. Ama onu çalabilirsin.<br>Hesapla. Sırala. Zaman tükenmeden hedefe ulaş.</p>
+        <div class="gold-rule"></div>
+      </section>
+
+      <section class="game-wrap" aria-label="Zaman Hırsızı oyunu">
+        <div class="game-panel">
+          <div class="game-head">
+            <div class="level-label" id="levelLabel">BÖLÜM 01 / 100</div>
+            <div class="stats">
+              <div class="stat"><small data-i18n="time">KALAN ZAMAN</small><strong id="timer" class="timer">45.0</strong></div>
+              <div class="stat"><small data-i18n="score">PUAN</small><strong id="score">0000</strong></div>
+            </div>
+          </div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+
+          <div class="puzzle">
+            <p class="instruction" data-i18n="instruction">TÜM İŞLEM TAŞLARINI KULLAN. HEDEF SAYIYA ULAŞ.</p>
+            <div class="equation">
+              <div class="number-block"><strong id="startValue">4</strong><small data-i18n="start">BAŞLANGIÇ</small></div>
+              <span class="arrow">→</span>
+              <div class="number-block target-block"><strong id="targetValue">9</strong><small data-i18n="target">HEDEF</small></div>
+            </div>
+            <div class="current-line"><span data-i18n="current">ŞU ANKİ DEĞER</span><b id="currentValue">4</b></div>
+          </div>
+
+          <div class="tiles-heading"><span data-i18n="tiles">İŞLEM TAŞLARI</span><span id="tileCount">0 / 3</span></div>
+          <div class="tiles" id="tiles" aria-label="İşlem taşları"></div>
+          <p class="message" id="message" aria-live="polite">İşlem taşlarından birini seç.</p>
+
+          <div class="actions">
+            <button class="action" id="undoBtn" type="button" data-i18n="undo">GERİ AL</button>
+            <button class="action" id="hintBtn" type="button" data-i18n="hint">İPUCU</button>
+            <button class="action" id="restartBtn" type="button" data-i18n="restart">YENİDEN</button>
+          </div>
+          <div class="panel-footer">
+            <span data-i18n="rule">HER TAŞ BİR KEZ KULLANILIR</span>
+            <span id="bestScore">REKOR: 0000</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <article><span>01 / THINK</span><h2 data-i18n="f1h">ÖNCE DÜŞÜN</h2><p data-i18n="f1p">Her işlem bir sonraki ihtimali değiştirir. İlk hamlen, sonucun kaderidir.</p></article>
+        <article><span>02 / CALCULATE</span><h2 data-i18n="f2h">SONUCU HESAPLA</h2><p data-i18n="f2p">Taşları doğru sıraya koy. Bölme işlemlerinde tam sayı kuralını unutma.</p></article>
+        <article><span>03 / SURVIVE</span><h2 data-i18n="f3h">ZAMANA MEYDAN OKU</h2><p data-i18n="f3p">Her saniye değerli. Hızın kadar stratejin de puanını belirler.</p></article>
+      </section>
+    </main>
+
+    <footer><span>© <span id="year"></span> ZAMAN HIRSIZI</span><span>THINK · CALCULATE · SURVIVE</span></footer>
+  </div>
+
+  <div class="modal" id="resultModal" hidden>
+    <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="result-symbol" id="resultSymbol">✦</div>
+      <h2 id="resultTitle">ZAMAN KAZANILDI</h2>
+      <p id="resultText">Bölümü tamamladın.</p>
+      <div class="result-points" id="resultPoints">+120</div>
+      <button class="action primary full" id="resultButton" type="button">SONRAKİ BÖLÜM →</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
