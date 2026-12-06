@@ -1,0 +1,2 @@
+# godmask
+Zamanhırsızı
